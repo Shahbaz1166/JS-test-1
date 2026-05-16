@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JS TEST 1</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 40px;
+        background-color: #f4f4f4;
+      }
+      .container {
+        max-width: 600px;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+      }
+      h2 {
+        color: #333;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+      }
+      .task-card {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #fafafa;
+        border-left: 5px solid #007bff;
+        border-radius: 4px;
+      }
+      p {
+        font-size: 16px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+      }
+      .btn-link {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        font-size: 14px;
+        border-radius: 4px;
+      }
+      .btn-link:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2><center>JavaScript Test: 1</center></h2>
+
+      <div class="task-card">
+        <p>1) Find sum of array elements. [1,2,3,4] => 10</p>
+        <h3>Source Code:</h3>
+        <pre><code>
+      var numbers = [1, 2, 3, 4];
+      var sum = 0;
+
+      for (var i = 0; i < numbers.length; i++) {
+        sum += numbers[i];
+      }
+
+      document.write("&lt;h2&gt;" + "Sum: " + sum + "&lt;/h2&gt;");</code></pre>
+        <a href="task1.html" target="_blank" class="btn-link">Run Code</a>
+      </div>
+
+      <div class="task-card">
+        <p>2) Find average of array.</p>
+        <h3>Source Code:</h3>
+        <pre><code>
+var numbers = [1, 2, 3, 4];
+var totalSum = 0;
+
+for (var i = 0; i < numbers.length; i++) {
+    totalSum += numbers[i];
+}
+
+var average = totalSum / numbers.length;
+
+document.write("&lt;h3&gt;" + "Average: " + average + "&lt;/h3&gt;");</code></pre>
+        <a href="task2.html" target="_blank" class="btn-link">Run Code</a>
+      </div>
+
+      <div class="task-card">
+        <p>3) Login System</p>
+        <h3>Source Code:</h3>
+        <pre><code>      
+      var inputUsername = prompt("Enter Username:").toLowerCase();
+      var inputPassword = prompt("Enter Password:").toLowerCase();
+
+      var correctUsername = "smit";
+      var correctPassword = "smit";
+
+      if (
+        inputUsername === correctUsername &&
+        inputPassword === correctPassword
+      ) {
+        
+        alert("Login Successful");
+      } else {
+        
+        alert("Invalid Credentials");
+      }</code></pre>
+        <a href="task3.html" target="_blank" class="btn-link">Run Code</a>
+      </div>
+
+      <div class="task-card">
+        <p>4) Shopping Discount Calculator</p>
+        <h3>Source Code:</h3>
+        <pre><code>
+      var amount = +prompt("Enter total shopping amount:");
+
+      var discount = 0;
+
+      if (amount > 5000) {
+        discount = 20;
+      } else if (amount > 2000) {
+        discount = 10;
+      } else {
+        document.write("&lt;center&gt;&lt;h3>NO DISCOUNT&lt;/h3>&lt;/center>");
+      }
+
+      document.write("&lt;h3&gt;Shopping Discount Calculator&lt;/h3&gt;");
+      document.write("&lt;p&gt;Original Amount: " + amount + "&lt;/p&gt;");
+      document.write("&lt;p&gt;Discount Applied: " + discount + "%&lt;/p&gt;");
+      document.write(
+        "&lt;h4&gt;Final Price: " + (amount - (amount * discount) / 100) + "&lt;/h4&gt;",
+      );</code></pre>
+        <a href="task4.html" target="_blank" class="btn-link">Run Code</a>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Task 1 - Sum of Array</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        font-family: monospace;
+      }
+      .result-box {
+        background: #e7f3fe;
+        border-left: 6px solid #2196f3;
+        padding: 10px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Task 1: Sum of Array Elements</h3>
+
+    <div class="result-box" id="output"></div>
+
+    <h3>Source Code:</h3>
+    <pre><code>var numbers = [];
+var sum = 0;
+
+for (var i = 0; i < 4; i++) {
+    var input = prompt("Enter number " + (i + 1) + " of 4:");
+    numbers.push(Number(input));
+}
+
+for (var j = 0; j < numbers.length; j++) {
+    sum += numbers[j];
+}
+
+console.log("Sum: " + sum);</code></pre>
+
+    <script>
+      var numbers = [];
+      var sum = 0;
+
+      for (var i = 0; i < 4; i++) {
+        var input = prompt("Enter number " + (i + 1) + " of 4:");
+        numbers.push(Number(input));
+      }
+
+      for (var j = 0; j < numbers.length; j++) {
+        sum += numbers[j];
+      }
+
+      // Output ko result-box mein insert karna
+      var outputDiv = document.getElementById("output");
+      outputDiv.innerHTML =
+        "<p><strong>Array elements:</strong> " +
+        numbers.join(", ") +
+        "</p>" +
+        "<h4><strong>Final Sum:</strong> " +
+        sum +
+        "</h4>";
+      console.log("Sum: " + sum);
+    </script>
+  </body>
+</html> -->

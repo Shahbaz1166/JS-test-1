@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Question No: 4</title>
+  </head>
+  <body>
+    <script>
+      var amount = +prompt("Enter total shopping amount:");
+
+      var discount = 0;
+
+      if (amount > 5000) {
+        discount = 20;
+      } else if (amount > 2000) {
+        discount = 10;
+      } else {
+        document.write("<center><h3>NO DISCOUNT</h3></center>");
+      }
+
+      document.write("<h3>Shopping Discount Calculator</h3>");
+      document.write("<p>Original Amount: " + amount + "</p>");
+      document.write("<p>Discount Applied: " + discount + "%</p>");
+      document.write(
+        "<h4>Final Price: " + (amount - (amount * discount) / 100) + "</h4>",
+      );
+    </script>
+  </body>
+</html>
